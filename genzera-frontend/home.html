@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - GenZera</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="particles-container"></div>
+    <div class="neon-waves"></div>
+    
+    <!-- Loading Screen -->
+    <div class="loader-container" id="loader">
+        <div class="loader">
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="text">GenZera Loading...</div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content hidden">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo-container">
+                    <a href="index.html">
+                        <img src="/logo.jpg" alt="GenZera Logo" class="logo">
+                        <span class="brand-name">GenZera</span>
+                    </a>
+                </div>
+                
+                <div class="nav-toggles">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item">
+                        <a href="home.html" class="nav-link active">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="market.html" class="nav-link">Marketplace</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="livecourses.html" class="nav-link">Live Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="e-courses.html" class="nav-link">E-Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="customer.html" class="nav-link">Support</a>
+                    </li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <a href="profile.html" class="user-profile">
+                        <img src="https://via.placeholder.com/40" alt="User" class="user-avatar">
+                    </a>
+                    <button class="btn-logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Dashboard Section -->
+        <section class="dashboard">
+            <div class="dashboard-container">
+                <div class="dashboard-header">
+                    <h1>Welcome back, <span id="userName">User</span>!</h1>
+                    <p>Here's what's happening in your tech world today</p>
+                    
+                    <div class="user-status" id="userStatus">
+                        <span class="status-badge buyer">Buyer Account</span>
+                        <button class="btn-upgrade" id="upgradeBtn">Become a Seller</button>
+                    </div>
+                </div>
+                
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>12</h3>
+                            <p>Total Orders</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>5</h3>
+                            <p>Active Courses</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>8</h3>
+                            <p>Wishlisted Items</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>3</h3>
+                            <p>Pending Orders</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-content">
+                    <div class="content-main">
+                        <div class="content-section">
+                            <h2>Trending Courses</h2>
+                            <div class="courses-grid">
+                                <div class="course-card">
+                                    <div class="course-image">
+                                        <div class="image-placeholder"></div>
+                                        <span class="course-badge">Bestseller</span>
+                                    </div>
+                                    <div class="course-info">
+                                        <h3>Web Development Masterclass</h3>
+                                        <p class="course-instructor">By Alex Johnson</p>
+                                        <div class="course-rating">
+                                            <div class="stars">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star-half-alt"></i>
+                                            </div>
+                                            <span>4.5 (1,240 reviews)</span>
+                                        </div>
+                                        <div class="course-price">$89.99</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="course-card">
+                                    <div class="course-image">
+                                        <div class="image-placeholder"></div>
+                                        <span class="course-badge free">Free</span>
+                                    </div>
+                                    <div class="course-info">
+                                        <h3>Introduction to AI</h3>
+                                        <p class="course-instructor">By Sarah Chen</p>
+                                        <div class="course-rating">
+                                            <div class="stars">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                            <span>4.9 (892 reviews)</span>
+                                        </div>
+                                        <div class="course-price">$0.00</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="course-card">
+                                    <div class="course-image">
+                                        <div class="image-placeholder"></div>
+                                    </div>
+                                    <div class="course-info">
+                                        <h3>Advanced JavaScript Patterns</h3>
+                                        <p class="course-instructor">By Mike Thompson</p>
+                                        <div class="course-rating">
+                                            <div class="stars">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="far fa-star"></i>
+                                            </div>
+                                            <span>4.0 (567 reviews)</span>
+                                        </div>
+                                        <div class="course-price">$74.99</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-section">
+                            <h2>Recommended Products</h2>
+                            <div class="products-grid">
+                                <div class="product-card">
+                                    <div class="product-image">
+                                        <div class="image-placeholder"></div>
+                                    </div>
+                                    <div class="product-info">
+                                        <h3>Wireless Earbuds Pro</h3>
+                                        <p>Noise cancellation, 24h battery</p>
+                                        <div class="product-price">$129.99</div>
+                                        <button class="btn-add-cart">Add to Cart</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="product-card">
+                                    <div class="product-image">
+                                        <div class="image-placeholder"></div>
+                                    </div>
+                                    <div class="product-info">
+                                        <h3>Mechanical Keyboard</h3>
+                                        <p>RGB lighting, Cherry MX switches</p>
+                                        <div class="product-price">$89.99</div>
+                                        <button class="btn-add-cart">Add to Cart</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="product-card">
+                                    <div class="product-image">
+                                        <div class="image-placeholder"></div>
+                                    </div>
+                                    <div class="product-info">
+                                        <h3>Smart Watch Series 5</h3>
+                                        <p>Health tracking, Always-on display</p>
+                                        <div class="product-price">$199.99</div>
+                                        <button class="btn-add-cart">Add to Cart</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-sidebar">
+                        <div class="sidebar-section">
+                            <h3>Recent Activity</h3>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <p>Purchased <strong>Web Development Masterclass</strong></p>
+                                        <span class="activity-time">2 hours ago</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-heart"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <p>Added <strong>Mechanical Keyboard</strong> to wishlist</p>
+                                        <span class="activity-time">1 day ago</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-comment"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <p>Reviewed <strong>Introduction to AI</strong></p>
+                                        <span class="activity-time">2 days ago</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-graduation-cap"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <p>Completed <strong>Python Basics</strong> course</p>
+                                        <span class="activity-time">3 days ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="sidebar-section">
+                            <h3>Live Courses Starting Soon</h3>
+                            <div class="live-courses-list">
+                                <div class="live-course-item">
+                                    <div class="live-course-time">
+                                        <span>10:00 AM</span>
+                                        <span>Today</span>
+                                    </div>
+                                    <div class="live-course-info">
+                                        <h4>React Advanced Patterns</h4>
+                                        <p>With David Wilson</p>
+                                    </div>
+                                    <button class="btn-join">Join</button>
+                                </div>
+                                
+                                <div class="live-course-item">
+                                    <div class="live-course-time">
+                                        <span>2:00 PM</span>
+                                        <span>Tomorrow</span>
+                                    </div>
+                                    <div class="live-course-info">
+                                        <h4>UI/UX Design Principles</h4>
+                                        <p>With Emily Rodriguez</p>
+                                    </div>
+                                    <button class="btn-join">Join</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <div class="logo-container">
+                        <img src="/logo.jpg" alt="GenZera Logo" class="logo">
+                        <span class="brand-name">GenZera</span>
+                    </div>
+                    <p>Your Go-To Gen Z Tech Hub</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="market.html">Marketplace</a></li>
+                        <li><a href="livecourses.html">Live Courses</a></li>
+                        <li><a href="e-courses.html">E-Courses</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="customer.html">Help Center</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="customer.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> support@genzera.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Digital HQ, Metaverse</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 GenZera. All rights reserved. Built for the future.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Notification System -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <script src="js/script.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace - GenZera</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="particles-container"></div>
+    <div class="neon-waves"></div>
+    
+    <!-- Loading Screen -->
+    <div class="loader-container" id="loader">
+        <div class="loader">
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="text">GenZera Loading...</div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content hidden">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo-container">
+                    <a href="index.html">
+                        <img src="/logo.jpg" alt="GenZera Logo" class="logo">
+                        <span class="brand-name">GenZera</span>
+                    </a>
+                </div>
+                
+                <div class="nav-toggles">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item">
+                        <a href="home.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="market.html" class="nav-link active">Marketplace</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="livecourses.html" class="nav-link">Live Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="e-courses.html" class="nav-link">E-Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="customer.html" class="nav-link">Support</a>
+                    </li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <div class="cart-icon">
+                        <a href="cart.html" class="cart-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </a>
+                    </div>
+                    <a href="profile.html" class="user-profile">
+                        <img src="https://via.placeholder.com/40" alt="User" class="user-avatar">
+                    </a>
+                    <button class="btn-logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Marketplace Section -->
+        <section class="marketplace">
+            <div class="marketplace-container">
+                <div class="marketplace-header">
+                    <h1>Tech Marketplace</h1>
+                    <p>Discover the latest tech products and gadgets</p>
+                    
+                    <div class="marketplace-actions">
+                        <div class="search-box large">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search products, brands, categories..." id="marketSearch">
+                            <button class="search-btn">Search</button>
+                        </div>
+                        
+                        <div class="filter-toggles">
+                            <button class="filter-toggle active" data-filter="all">All Products</button>
+                            <button class="filter-toggle" data-filter="trending">Trending</button>
+                            <button class="filter-toggle" data-filter="new">New Arrivals</button>
+                            <button class="filter-toggle" data-filter="sale">On Sale</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="marketplace-content">
+                    <div class="marketplace-sidebar">
+                        <div class="sidebar-section">
+                            <h3>Categories</h3>
+                            <div class="category-list">
+                                <label class="category-item">
+                                    <input type="checkbox" name="category" value="electronics" checked>
+                                    <span class="checkmark"></span>
+                                    Electronics
+                                </label>
+                                <label class="category-item">
+                                    <input type="checkbox" name="category" value="accessories" checked>
+                                    <span class="checkmark"></span>
+                                    Accessories
+                                </label>
+                                <label class="category-item">
+                                    <input type="checkbox" name="category" value="software" checked>
+                                    <span class="checkmark"></span>
+                                    Software
+                                </label>
+                                <label class="category-item">
+                                    <input type="checkbox" name="category" value="gaming" checked>
+                                    <span class="checkmark"></span>
+                                    Gaming
+                                </label>
+                                <label class="category-item">
+                                    <input type="checkbox" name="category" value="smart-home" checked>
+                                    <span class="checkmark"></span>
+                                    Smart Home
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="sidebar-section">
+                            <h3>Price Range</h3>
+                            <div class="price-range">
+                                <div class="range-slider">
+                                    <input type="range" min="0" max="1000" value="1000" id="priceRange">
+                                </div>
+                                <div class="range-values">
+                                    <span>$0</span>
+                                    <span id="maxPrice">$1000</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="sidebar-section">
+                            <h3>Brand</h3>
+                            <div class="brand-list">
+                                <label class="brand-item">
+                                    <input type="checkbox" name="brand" value="apple" checked>
+                                    <span class="checkmark"></span>
+                                    Apple
+                                </label>
+                                <label class="brand-item">
+                                    <input type="checkbox" name="brand" value="samsung" checked>
+                                    <span class="checkmark"></span>
+                                    Samsung
+                                </label>
+                                <label class="brand-item">
+                                    <input type="checkbox" name="brand" value="sony" checked>
+                                    <span class="checkmark"></span>
+                                    Sony
+                                </label>
+                                <label class="brand-item">
+                                    <input type="checkbox" name="brand" value="logitech" checked>
+                                    <span class="checkmark"></span>
+                                    Logitech
+                                </label>
+                                <label class="brand-item">
+                                    <input type="checkbox" name="brand" value="razer" checked>
+                                    <span class="checkmark"></span>
+                                    Razer
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="sidebar-section">
+                            <h3>Rating</h3>
+                            <div class="rating-filter">
+                                <label class="rating-item">
+                                    <input type="radio" name="rating" value="4" checked>
+                                    <span class="checkmark"></span>
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span>& Up</span>
+                                    </div>
+                                </label>
+                                <label class="rating-item">
+                                    <input type="radio" name="rating" value="3">
+                                    <span class="checkmark"></span>
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <span>& Up</span>
+                                    </div>
+                                </label>
+                                <label class="rating-item">
+                                    <input type="radio" name="rating" value="2">
+                                    <span class="checkmark"></span>
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <span>& Up</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <button class="btn-primary apply-filters">Apply Filters</button>
+                        <button class="btn-secondary reset-filters">Reset Filters</button>
+                    </div>
+                    
+                    <div class="marketplace-main">
+                        <div class="products-header">
+                            <h2>Featured Products</h2>
+                            <div class="sort-options">
+                                <label>Sort by:</label>
+                                <select id="sortProducts">
+                                    <option value="popular">Popularity</option>
+                                    <option value="newest">Newest</option>
+                                    <option value="price-low">Price: Low to High</option>
+                                    <option value="price-high">Price: High to Low</option>
+                                    <option value="rating">Customer Rating</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="products-grid" id="productsGrid">
+                            <!-- Products will be loaded here -->
+                        </div>
+                        
+                        <div class="pagination">
+                            <button class="pagination-btn" id="prevPage">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <span class="pagination-info">Page 1 of 5</span>
+                            <button class="pagination-btn" id="nextPage">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="marketplace-analytics">
+                    <h2>Marketplace Analytics</h2>
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <h3>Trending Products</h3>
+                            <div class="trending-list">
+                                <!-- Trending products will be loaded here -->
+                            </div>
+                        </div>
+                        
+                        <div class="analytics-card">
+                            <h3>Top Sellers</h3>
+                            <div class="sellers-list">
+                                <!-- Top sellers will be loaded here -->
+                            </div>
+                        </div>
+                        
+                        <div class="analytics-card">
+                            <h3>Recently Viewed</h3>
+                            <div class="recently-viewed">
+                                <!-- Recently viewed will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Modal -->
+        <div class="modal" id="productModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalProductName">Product Name</h2>
+                    <button class="modal-close" id="closeProductModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="product-modal-content">
+                        <div class="product-modal-gallery">
+                            <div class="main-image">
+                                <img src="https://via.placeholder.com/400" alt="Product" id="modalMainImage">
+                            </div>
+                            <div class="thumbnail-list">
+                                <!-- Thumbnails will be loaded here -->
+                            </div>
+                        </div>
+                        
+                        <div class="product-modal-info">
+                            <div class="product-modal-meta">
+                                <span class="brand" id="modalBrand"></span>
+                                <span class="category" id="modalCategory"></span>
+                                <span class="rating" id="modalRating"></span>
+                                <span class="reviews" id="modalReviews"></span>
+                            </div>
+                            
+                            <div class="product-modal-price">
+                                <span class="current-price" id="modalCurrentPrice"></span>
+                                <span class="original-price" id="modalOriginalPrice"></span>
+                                <span class="discount" id="modalDiscount"></span>
+                            </div>
+                            
+                            <div class="product-modal-description">
+                                <h3>Description</h3>
+                                <p id="modalDescription"></p>
+                            </div>
+                            
+                            <div class="product-modal-specs">
+                                <h3>Specifications</h3>
+                                <div class="specs-list" id="modalSpecs">
+                                    <!-- Specifications will be loaded here -->
+                                </div>
+                            </div>
+                            
+                            <div class="product-modal-options">
+                                <div class="option-group">
+                                    <label>Color:</label>
+                                    <div class="color-options" id="colorOptions">
+                                        <!-- Color options will be loaded here -->
+                                    </div>
+                                </div>
+                                
+                                <div class="option-group">
+                                    <label>Quantity:</label>
+                                    <div class="quantity-selector">
+                                        <button class="quantity-btn" id="decreaseQty">-</button>
+                                        <input type="number" id="productQty" value="1" min="1" max="10">
+                                        <button class="quantity-btn" id="increaseQty">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="product-modal-stock">
+                                <span class="stock-status" id="stockStatus"></span>
+                                <span class="delivery-time" id="deliveryTime"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-secondary" id="addToWishlist">
+                        <i class="fas fa-heart"></i> Add to Wishlist
+                    </button>
+                    <button class="btn-primary" id="addToCart">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                    <button class="btn-success" id="buyNow">
+                        <i class="fas fa-bolt"></i> Buy Now
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <div class="logo-container">
+                        <img src="/logo.jpg" alt="GenZera Logo" class="logo">
+                        <span class="brand-name">GenZera</span>
+                    </div>
+                    <p>Your Go-To Gen Z Tech Hub</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="market.html">Marketplace</a></li>
+                        <li><a href="livecourses.html">Live Courses</a></li>
+                        <li><a href="e-courses.html">E-Courses</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="customer.html">Help Center</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="customer.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> support@genzera.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Digital HQ, Metaverse</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 GenZera. All rights reserved. Built for the future.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Notification System -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <script src="js/script.js"></script>
+    <script src="js/marketplace.js"></script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - GenZera</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="particles-container"></div>
+    <div class="neon-waves"></div>
+    
+    <!-- Loading Screen -->
+    <div class="loader-container" id="loader">
+        <div class="loader">
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="text">GenZera Loading...</div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content hidden">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo-container">
+                    <a href="index.html">
+                        <img src="/logo.jpg" alt="GenZera Logo" class="logo">
+                        <span class="brand-name">GenZera</span>
+                    </a>
+                </div>
+                
+                <div class="nav-toggles">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item">
+                        <a href="home.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="market.html" class="nav-link">Marketplace</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="livecourses.html" class="nav-link">Live Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="e-courses.html" class="nav-link">E-Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="customer.html" class="nav-link">Support</a>
+                    </li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <div class="cart-icon">
+                        <a href="cart.html" class="cart-link">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </a>
+                    </div>
+                    <a href="profile.html" class="user-profile">
+                        <img src="https://via.placeholder.com/40" alt="User" class="user-avatar">
+                    </a>
+                    <button class="btn-logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Cart Section -->
+        <section class="cart">
+            <div class="cart-container">
+                <div class="cart-header">
+                    <h1>Your Shopping Cart</h1>
+                    <p>Review your items and proceed to checkout</p>
+                </div>
+                
+                <div class="cart-content">
+                    <div class="cart-items-section">
+                        <div class="cart-items-header">
+                            <h2>Items (<span id="itemsCount">0</span>)</h2>
+                            <button class="btn-clear-cart" id="clearCartBtn">
+                                <i class="fas fa-trash"></i> Clear Cart
+                            </button>
+                        </div>
+                        
+                        <div class="cart-items" id="cartItems">
+                            <!-- Cart items will be loaded here -->
+                        </div>
+                        
+                        <div class="cart-suggestions">
+                            <h3>You might also like</h3>
+                            <div class="suggestions-grid" id="suggestionsGrid">
+                                <!-- Suggested products will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-summary">
+                        <div class="summary-card">
+                            <h3>Order Summary</h3>
+                            
+                            <div class="summary-details">
+                                <div class="summary-item">
+                                    <span>Subtotal</span>
+                                    <span id="cartSubtotal">$0.00</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span>Shipping</span>
+                                    <span id="cartShipping">$0.00</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span>Tax</span>
+                                    <span id="cartTax">$0.00</span>
+                                </div>
+                                <div class="summary-item discount">
+                                    <span>Discount</span>
+                                    <span id="cartDiscount">-$0.00</span>
+                                </div>
+                                <div class="summary-item total">
+                                    <span>Total</span>
+                                    <span id="cartTotal">$0.00</span>
+                                </div>
+                            </div>
+                            
+                            <div class="promo-code">
+                                <div class="input-group">
+                                    <input type="text" placeholder="Enter promo code" id="promoCodeInput">
+                                    <button class="btn-apply" id="applyPromoBtn">Apply</button>
+                                </div>
+                                <div class="promo-message" id="promoMessage"></div>
+                            </div>
+                            
+                            <button class="btn-checkout" id="checkoutBtn">
+                                <i class="fas fa-lock"></i> Proceed to Checkout
+                            </button>
+                            
+                            <div class="secure-checkout">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Secure checkout guaranteed</span>
+                            </div>
+                            
+                            <div class="payment-methods">
+                                <span>We accept:</span>
+                                <div class="payment-icons">
+                                    <i class="fab fa-cc-visa"></i>
+                                    <i class="fab fa-cc-mastercard"></i>
+                                    <i class="fab fa-cc-amex"></i>
+                                    <i class="fab fa-cc-paypal"></i>
+                                    <i class="fab fa-cc-apple-pay"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="shipping-info">
+                            <h4><i class="fas fa-shipping-fast"></i> Free shipping on orders over $50</h4>
+                            <p>Estimated delivery: 2-5 business days</p>
+                        </div>
+                        
+                        <div class="return-policy">
+                            <h4><i class="fas fa-undo"></i> Easy returns</h4>
+                            <p>30-day money-back guarantee</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <div class="logo-container">
+                        <img src="/logo.jpg" alt="GenZera Logo" class="logo">
+                        <span class="brand-name">GenZera</span>
+                    </div>
+                    <p>Your Go-To Gen Z Tech Hub</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="market.html">Marketplace</a></li>
+                        <li><a href="livecourses.html">Live Courses</a></li>
+                        <li><a href="e-courses.html">E-Courses</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="customer.html">Help Center</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="customer.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> support@genzera.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Digital HQ, Metaverse</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 GenZera. All rights reserved. Built for the future.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Notification System -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <script src="js/script.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

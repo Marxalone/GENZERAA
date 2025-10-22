@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch Backend",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/genzera-backend/server.js",
+      "envFile": "${workspaceFolder}/genzera-backend/.env",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Launch Frontend Server",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/node_modules/http-server/bin/http-server",
+      "args": ["-p", "3000", "--cors", "-c-1"],
+      "console": "integratedTerminal"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Full Stack",
+      "configurations": ["Launch Backend", "Launch Frontend Server"],
+      "stopAll": true
+    }
+  ]
+}

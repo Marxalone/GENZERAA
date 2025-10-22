@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Courses - GenZera</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="particles-container"></div>
+    <div class="neon-waves"></div>
+    
+    <!-- Loading Screen -->
+    <div class="loader-container" id="loader">
+        <div class="loader">
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="text">GenZera Loading...</div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content hidden">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo-container">
+                    <a href="index.html">
+                        <img src="/logo.jpg" alt="GenZera Logo" class="logo">
+                        <span class="brand-name">GenZera</span>
+                    </a>
+                </div>
+                
+                <div class="nav-toggles">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item">
+                        <a href="home.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="market.html" class="nav-link">Marketplace</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="livecourses.html" class="nav-link active">Live Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="e-courses.html" class="nav-link">E-Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="customer.html" class="nav-link">Support</a>
+                    </li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <a href="profile.html" class="user-profile">
+                        <img src="https://via.placeholder.com/40" alt="User" class="user-avatar">
+                    </a>
+                    <button class="btn-logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Live Courses Section -->
+        <section class="live-courses">
+            <div class="courses-container">
+                <div class="courses-header">
+                    <h1>Live Interactive Courses</h1>
+                    <p>Join real-time sessions with expert instructors and connect with fellow learners</p>
+                    
+                    <div class="courses-filter">
+                        <div class="filter-group">
+                            <label>Filter by:</label>
+                            <select id="categoryFilter">
+                                <option value="all">All Categories</option>
+                                <option value="programming">Programming</option>
+                                <option value="design">Design</option>
+                                <option value="ai">AI & Machine Learning</option>
+                                <option value="business">Business</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label>Sort by:</label>
+                            <select id="sortFilter">
+                                <option value="newest">Newest First</option>
+                                <option value="popular">Most Popular</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                            </select>
+                        </div>
+                        
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search live courses..." id="courseSearch">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="upcoming-sessions">
+                    <h2>Upcoming Live Sessions</h2>
+                    <div class="sessions-grid" id="sessionsGrid">
+                        <!-- Sessions will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="all-courses">
+                    <h2>All Live Courses</h2>
+                    <div class="courses-grid" id="coursesGrid">
+                        <!-- Courses will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Modal -->
+        <div class="modal" id="courseModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalCourseTitle">Course Title</h2>
+                    <button class="modal-close" id="closeCourseModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="course-modal-content">
+                        <div class="course-modal-image">
+                            <div class="image-placeholder"></div>
+                        </div>
+                        
+                        <div class="course-modal-info">
+                            <div class="course-modal-meta">
+                                <span class="instructor" id="modalInstructor"></span>
+                                <span class="category" id="modalCategory"></span>
+                                <span class="students" id="modalStudents"></span>
+                                <span class="rating" id="modalRating"></span>
+                            </div>
+                            
+                            <div class="course-modal-description">
+                                <h3>Description</h3>
+                                <p id="modalDescription"></p>
+                            </div>
+                            
+                            <div class="course-modal-schedule">
+                                <h3>Upcoming Sessions</h3>
+                                <div class="sessions-list" id="modalSessions">
+                                    <!-- Sessions will be loaded here -->
+                                </div>
+                            </div>
+                            
+                            <div class="course-modal-price">
+                                <span class="price" id="modalPrice"></span>
+                                <span class="discount" id="modalDiscount"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-secondary" id="addToWishlist">
+                        <i class="fas fa-heart"></i> Add to Wishlist
+                    </button>
+                    <button class="btn-primary" id="enrollCourse">
+                        <i class="fas fa-shopping-cart"></i> Enroll Now
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <div class="logo-container">
+                        <img src="/logo.jpg" alt="GenZera Logo" class="logo">
+                        <span class="brand-name">GenZera</span>
+                    </div>
+                    <p>Your Go-To Gen Z Tech Hub</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="market.html">Marketplace</a></li>
+                        <li><a href="livecourses.html">Live Courses</a></li>
+                        <li><a href="e-courses.html">E-Courses</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="customer.html">Help Center</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="customer.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> support@genzera.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Digital HQ, Metaverse</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 GenZera. All rights reserved. Built for the future.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Notification System -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <script src="js/script.js"></script>
+    <script src="js/livecourses.js"></script>
+</body>
+</html>

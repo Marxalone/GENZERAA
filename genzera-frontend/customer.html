@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Care - GenZera</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="particles-container"></div>
+    <div class="neon-waves"></div>
+    
+    <!-- Loading Screen -->
+    <div class="loader-container" id="loader">
+        <div class="loader">
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="text">GenZera Loading...</div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content hidden">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo-container">
+                    <a href="index.html">
+                        <img src="/logo.jpg" alt="GenZera Logo" class="logo">
+                        <span class="brand-name">GenZera</span>
+                    </a>
+                </div>
+                
+                <div class="nav-toggles">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item">
+                        <a href="home.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="market.html" class="nav-link">Marketplace</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="livecourses.html" class="nav-link">Live Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="e-courses.html" class="nav-link">E-Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="customer.html" class="nav-link active">Support</a>
+                    </li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <a href="profile.html" class="user-profile">
+                        <img src="https://via.placeholder.com/40" alt="User" class="user-avatar">
+                    </a>
+                    <button class="btn-logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Customer Care Section -->
+        <section class="customer-care">
+            <div class="customer-container">
+                <!-- Header -->
+                <div class="customer-header">
+                    <h1>Customer Support</h1>
+                    <p>We're here to help you with any questions or issues</p>
+                </div>
+
+                <!-- Support Options -->
+                <div class="support-options">
+                    <div class="option-card">
+                        <div class="option-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <h3>FAQs</h3>
+                        <p>Find answers to commonly asked questions</p>
+                        <button class="btn-secondary" id="viewFaqs">View FAQs</button>
+                    </div>
+                    
+                    <div class="option-card">
+                        <div class="option-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Contact Support</h3>
+                        <p>Send us a message and we'll get back to you</p>
+                        <button class="btn-secondary" id="contactSupport">Contact Us</button>
+                    </div>
+                    
+                    <div class="option-card">
+                        <div class="option-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>Live Chat</h3>
+                        <p>Chat with our support team in real-time</p>
+                        <button class="btn-secondary" id="liveChat">Start Chat</button>
+                    </div>
+                    
+                    <div class="option-card">
+                        <div class="option-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3>Call Us</h3>
+                        <p>Speak directly with our support team</p>
+                        <button class="btn-secondary" id="callSupport">Call Now</button>
+                    </div>
+                </div>
+
+                <!-- FAQ Section -->
+                <div class="faq-section" id="faqSection">
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="faq-categories">
+                        <button class="faq-category active" data-category="general">General</button>
+                        <button class="faq-category" data-category="account">Account</button>
+                        <button class="faq-category" data-category="courses">Courses</button>
+                        <button class="faq-category" data-category="payments">Payments</button>
+                        <button class="faq-category" data-category="technical">Technical</button>
+                    </div>
+                    
+                    <div class="faq-list">
+                        <div class="faq-item" data-category="general">
+                            <div class="faq-question">
+                                <h3>What is GenZera?</h3>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>GenZera is a comprehensive tech platform designed for Generation Z, offering educational courses, a marketplace for tech products, and community features to help users learn, create, and connect in the digital world.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item" data-category="account">
+                            <div class="faq-question">
+                                <h3>How do I create an account?</h3>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>You can create an account by clicking on the "Register" button in the top navigation. You'll need to provide your email address, create a password, and verify your email. Alternatively, you can sign up using your Google account for faster registration.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item" data-category="courses">
+                            <div class="faq-question">
+                                <h3>How do I access my purchased courses?</h3>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>After purchasing a course, you can access it from your "My Courses" section in your profile. You'll also receive email confirmation with access instructions. For live courses, you'll receive Discord links, and for e-courses, you'll get Telegram download links.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item" data-category="payments">
+                            <div class="faq-question">
+                                <h3>What payment methods do you accept?</h3>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>We accept major credit cards (Visa, MasterCard, American Express), PayPal, and select cryptocurrencies. All payments are processed securely through our payment partners.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item" data-category="technical">
+                            <div class="faq-question">
+                                <h3>What should I do if I'm having technical issues?</h3>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>First, try refreshing the page and clearing your browser cache. If the issue persists, check our status page for any ongoing outages. For persistent issues, please contact our support team with details about the problem, your device, and browser information.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-section" id="contactSection">
+                    <h2>Contact Our Support Team</h2>
+                    <p>Fill out the form below and we'll get back to you within 24 hours</p>
+                    
+                    <form class="contact-form" id="supportForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactName">Full Name</label>
+                                <input type="text" id="contactName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">Email Address</label>
+                                <input type="email" id="contactEmail" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactSubject">Subject</label>
+                            <select id="contactSubject" required>
+                                <option value="">Select a subject</option>
+                                <option value="account">Account Issues</option>
+                                <option value="courses">Course Access</option>
+                                <option value="payment">Payment Problems</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="refund">Refund Request</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" rows="5" required placeholder="Please describe your issue in detail..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactAttachments">Attachments (Optional)</label>
+                            <input type="file" id="contactAttachments" multiple>
+                            <small>Upload screenshots or files that might help us understand your issue</small>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">Send Message</button>
+                    </form>
+                </div>
+
+                <!-- Status Section -->
+                <div class="status-section">
+                    <h2>System Status</h2>
+                    <div class="status-grid">
+                        <div class="status-item">
+                            <div class="status-indicator online"></div>
+                            <div class="status-info">
+                                <h3>Website</h3>
+                                <p>Operational</p>
+                            </div>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-indicator online"></div>
+                            <div class="status-info">
+                                <h3>Courses</h3>
+                                <p>Operational</p>
+                            </div>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-indicator online"></div>
+                            <div class="status-info">
+                                <h3>Payments</h3>
+                                <p>Operational</p>
+                            </div>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-indicator maintenance"></div>
+                            <div class="status-info">
+                                <h3>Live Chat</h3>
+                                <p>Maintenance</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency Support -->
+                <div class="emergency-support">
+                    <h2>Need Immediate Help?</h2>
+                    <div class="emergency-content">
+                        <div class="emergency-info">
+                            <p>For urgent issues that require immediate attention, please use our emergency contact options:</p>
+                            <div class="emergency-contacts">
+                                <div class="emergency-contact">
+                                    <i class="fas fa-phone"></i>
+                                    <div>
+                                        <h3>Emergency Hotline</h3>
+                                        <p>+1 (555) 123-HELP</p>
+                                        <small>Available 24/7 for critical issues</small>
+                                    </div>
+                                </div>
+                                <div class="emergency-contact">
+                                    <i class="fas fa-envelope"></i>
+                                    <div>
+                                        <h3>Emergency Email</h3>
+                                        <p>emergency@genzera.com</p>
+                                        <small>Response within 1 hour</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="emergency-notice">
+                            <div class="notice-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <p>Please reserve emergency contacts for truly urgent issues such as security concerns, payment disputes, or critical platform outages.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <div class="logo-container">
+                        <img src="/logo.jpg" alt="GenZera Logo" class="logo">
+                        <span class="brand-name">GenZera</span>
+                    </div>
+                    <p>Your Go-To Gen Z Tech Hub</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="market.html">Marketplace</a></li>
+                        <li><a href="livecourses.html">Live Courses</a></li>
+                        <li><a href="e-courses.html">E-Courses</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="customer.html">Help Center</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="customer.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> support@genzera.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Digital HQ, Metaverse</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 GenZera. All rights reserved. Built for the future.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Notification System -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <script src="js/script.js"></script>
+    <script src="js/customer.js"></script>
+</body>
+</html>

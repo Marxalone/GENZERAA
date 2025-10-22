@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - GenZera</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="particles-container"></div>
+    <div class="neon-waves"></div>
+    
+    <!-- Loading Screen -->
+    <div class="loader-container" id="loader">
+        <div class="loader">
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="text">GenZera Loading...</div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content hidden">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo-container">
+                    <a href="index.html">
+                        <img src="/logo.jpg" alt="GenZera Logo" class="logo">
+                        <span class="brand-name">GenZera</span>
+                    </a>
+                </div>
+                
+                <div class="nav-toggles">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item">
+                        <a href="home.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="market.html" class="nav-link">Marketplace</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="livecourses.html" class="nav-link">Live Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="e-courses.html" class="nav-link">E-Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="customer.html" class="nav-link">Support</a>
+                    </li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <a href="profile.html" class="user-profile">
+                        <img src="https://via.placeholder.com/40" alt="User" class="user-avatar">
+                    </a>
+                    <button class="btn-logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Profile Section -->
+        <section class="profile">
+            <div class="profile-container">
+                <div class="profile-header">
+                    <h1>Your Profile</h1>
+                    <p>Manage your account settings and preferences</p>
+                </div>
+                
+                <div class="profile-content">
+                    <div class="profile-sidebar">
+                        <div class="profile-card">
+                            <div class="profile-avatar">
+                                <img src="https://via.placeholder.com/150" alt="User Avatar" id="userAvatar">
+                                <button class="avatar-edit" id="editAvatarBtn">
+                                    <i class="fas fa-camera"></i>
+                                </button>
+                            </div>
+                            <div class="profile-info">
+                                <h2 id="userFullName">User Name</h2>
+                                <p class="user-email" id="userEmail">user@example.com</p>
+                                <p class="user-role" id="userRole">Buyer Account</p>
+                                <p class="member-since">Member since <span id="memberSince">2025</span></p>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-shopping-bag"></i>
+                                <div class="stat-info">
+                                    <span class="stat-number" id="ordersCount">0</span>
+                                    <span class="stat-label">Orders</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-book"></i>
+                                <div class="stat-info">
+                                    <span class="stat-number" id="coursesCount">0</span>
+                                    <span class="stat-label">Courses</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-heart"></i>
+                                <div class="stat-info">
+                                    <span class="stat-number" id="wishlistCount">0</span>
+                                    <span class="stat-label">Wishlist</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-main">
+                        <div class="profile-tabs">
+                            <button class="profile-tab active" data-tab="personal">Personal Info</button>
+                            <button class="profile-tab" data-tab="security">Security</button>
+                            <button class="profile-tab" data-tab="orders">Order History</button>
+                            <button class="profile-tab" data-tab="wishlist">Wishlist</button>
+                            <button class="profile-tab" data-tab="settings">Settings</button>
+                        </div>
+                        
+                        <div class="tab-content">
+                            <!-- Personal Info Tab -->
+                            <div class="tab-pane active" id="personalTab">
+                                <h2>Personal Information</h2>
+                                <form class="profile-form" id="personalForm">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="firstName">First Name</label>
+                                            <input type="text" id="firstName" name="firstName" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="lastName">Last Name</label>
+                                            <input type="text" id="lastName" name="lastName" required>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="email">Email Address</label>
+                                        <input type="email" id="email" name="email" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="phone">Phone Number</label>
+                                        <input type="tel" id="phone" name="phone">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="bio">Bio</label>
+                                        <textarea id="bio" name="bio" rows="4" placeholder="Tell us about yourself..."></textarea>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn-primary">Save Changes</button>
+                                </form>
+                            </div>
+                            
+                            <!-- Security Tab -->
+                            <div class="tab-pane" id="securityTab">
+                                <h2>Security Settings</h2>
+                                
+                                <div class="security-section">
+                                    <h3>Change Password</h3>
+                                    <form class="profile-form" id="passwordForm">
+                                        <div class="form-group">
+                                            <label for="currentPassword">Current Password</label>
+                                            <input type="password" id="currentPassword" name="currentPassword" required>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="newPassword">New Password</label>
+                                            <input type="password" id="newPassword" name="newPassword" required>
+                                            <div class="password-strength" id="passwordStrength">
+                                                <div class="strength-bar"></div>
+                                                <span class="strength-text">Password strength</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="confirmPassword">Confirm New Password</label>
+                                            <input type="password" id="confirmPassword" name="confirmPassword" required>
+                                        </div>
+                                        
+                                        <button type="submit" class="btn-primary">Update Password</button>
+                                    </form>
+                                </div>
+                                
+                                <div class="security-section">
+                                    <h3>Two-Factor Authentication</h3>
+                                    <div class="two-factor">
+                                        <div class="two-factor-info">
+                                            <i class="fas fa-shield-alt"></i>
+                                            <div>
+                                                <h4>Enhanced Security</h4>
+                                                <p>Protect your account with an extra layer of security</p>
+                                            </div>
+                                        </div>
+                                        <label class="switch">
+                                            <input type="checkbox" id="twoFactorToggle">
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="security-section">
+                                    <h3>Active Sessions</h3>
+                                    <div class="sessions-list" id="sessionsList">
+                                        <!-- Sessions will be loaded here -->
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Order History Tab -->
+                            <div class="tab-pane" id="ordersTab">
+                                <h2>Order History</h2>
+                                <div class="orders-filter">
+                                    <div class="filter-group">
+                                        <label>Filter by:</label>
+                                        <select id="ordersFilter">
+                                            <option value="all">All Orders</option>
+                                            <option value="completed">Completed</option>
+                                            <option value="pending">Pending</option>
+                                            <option value="cancelled">Cancelled</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="search-box">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" placeholder="Search orders..." id="ordersSearch">
+                                    </div>
+                                </div>
+                                
+                                <div class="orders-list" id="ordersList">
+                                    <!-- Orders will be loaded here -->
+                                </div>
+                            </div>
+                            
+                            <!-- Wishlist Tab -->
+                            <div class="tab-pane" id="wishlistTab">
+                                <h2>Your Wishlist</h2>
+                                <div class="wishlist-filter">
+                                    <div class="filter-group">
+                                        <label>Filter by:</label>
+                                        <select id="wishlistFilter">
+                                            <option value="all">All Items</option>
+                                            <option value="courses">Courses</option>
+                                            <option value="products">Products</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="search-box">
+                                        <i class="fas fa-search"></i>
+                                        <input type="text" placeholder="Search wishlist..." id="wishlistSearch">
+                                    </div>
+                                </div>
+                                
+                                <div class="wishlist-grid" id="wishlistGrid">
+                                    <!-- Wishlist items will be loaded here -->
+                                </div>
+                            </div>
+                            
+                            <!-- Settings Tab -->
+                            <div class="tab-pane" id="settingsTab">
+                                <h2>Account Settings</h2>
+                                
+                                <div class="settings-section">
+                                    <h3>Notification Preferences</h3>
+                                    <div class="notification-settings">
+                                        <div class="notification-item">
+                                            <div class="notification-info">
+                                                <h4>Email Notifications</h4>
+                                                <p>Receive emails about your orders and account activity</p>
+                                            </div>
+                                            <label class="switch">
+                                                <input type="checkbox" id="emailNotifications" checked>
+                                                <span class="slider"></span>
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="notification-item">
+                                            <div class="notification-info">
+                                                <h4>Course Updates</h4>
+                                                <p>Get notified about new content in your enrolled courses</p>
+                                            </div>
+                                            <label class="switch">
+                                                <input type="checkbox" id="courseNotifications" checked>
+                                                <span class="slider"></span>
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="notification-item">
+                                            <div class="notification-info">
+                                                <h4>Promotional Offers</h4>
+                                                <p>Receive special offers and discounts</p>
+                                            </div>
+                                            <label class="switch">
+                                                <input type="checkbox" id="promoNotifications">
+                                                <span class="slider"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="settings-section">
+                                    <h3>Privacy Settings</h3>
+                                    <div class="privacy-settings">
+                                        <div class="privacy-item">
+                                            <div class="privacy-info">
+                                                <h4>Public Profile</h4>
+                                                <p>Allow others to see your profile and activity</p>
+                                            </div>
+                                            <label class="switch">
+                                                <input type="checkbox" id="publicProfile">
+                                                <span class="slider"></span>
+                                            </label>
+                                        </div>
+                                        
+                                        <div class="privacy-item">
+                                            <div class="privacy-info">
+                                                <h4>Data Sharing</h4>
+                                                <p>Help us improve by sharing anonymous usage data</p>
+                                            </div>
+                                            <label class="switch">
+                                                <input type="checkbox" id="dataSharing" checked>
+                                                <span class="slider"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="settings-section">
+                                    <h3>Danger Zone</h3>
+                                    <div class="danger-zone">
+                                        <div class="danger-item">
+                                            <div class="danger-info">
+                                                <h4>Delete Account</h4>
+                                                <p>Permanently delete your account and all associated data</p>
+                                            </div>
+                                            <button class="btn-danger" id="deleteAccountBtn">
+                                                Delete Account
+                                            </button>
+                                        </div>
+                                        
+                                        <div class="danger-item">
+                                            <div class="danger-info">
+                                                <h4>Export Data</h4>
+                                                <p>Download a copy of your personal data</p>
+                                            </div>
+                                            <button class="btn-secondary" id="exportDataBtn">
+                                                Export Data
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Avatar Modal -->
+        <div class="modal" id="avatarModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Update Avatar</h2>
+                    <button class="modal-close" id="closeAvatarModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="avatar-upload">
+                        <div class="avatar-preview" id="avatarPreview">
+                            <img src="https://via.placeholder.com/200" alt="Avatar Preview">
+                        </div>
+                        
+                        <div class="upload-options">
+                            <input type="file" id="avatarFile" accept="image/*" hidden>
+                            <button class="btn-secondary" id="chooseAvatarBtn">
+                                <i class="fas fa-folder-open"></i> Choose Image
+                            </button>
+                            <button class="btn-primary" id="uploadAvatarBtn" disabled>
+                                <i class="fas fa-upload"></i> Upload Avatar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <div class="logo-container">
+                        <img src="/logo.jpg" alt="GenZera Logo" class="logo">
+                        <span class="brand-name">GenZera</span>
+                    </div>
+                    <p>Your Go-To Gen Z Tech Hub</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="market.html">Marketplace</a></li>
+                        <li><a href="livecourses.html">Live Courses</a></li>
+                        <li><a href="e-courses.html">E-Courses</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="customer.html">Help Center</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="customer.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> support@genzera.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Digital HQ, Metaverse</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 GenZera. All rights reserved. Built for the future.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Notification System -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <script src="js/script.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

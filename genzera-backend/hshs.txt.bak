@@ -1,0 +1,29 @@
+genzera-backend/
+├── config/
+│   └── cloudinary.js
+├── controllers/
+│   ├── authController.js
+│   ├── userController.js
+│   ├── productController.js
+│   ├── courseController.js
+│   ├── orderController.js
+│   └── notificationController.js
+├── middleware/
+│   ├── auth.js
+│   ├── upload.js
+│   └── validation.js
+├── routes/
+│   ├── auth.js
+│   ├── users.js
+│   ├── products.js
+│   ├── courses.js
+│   ├── orders.js
+│   └── notifications.js
+├── utils/
+│   ├── emailService.js
+│   ├── paymentService.js
+│   ├── notificationService.js
+│   └── helpers.js
+├── .env
+├── package.json
+└── server.js

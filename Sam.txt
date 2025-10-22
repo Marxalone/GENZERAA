@@ -1,0 +1,13 @@
+genzera/
+├── frontend/                 # Next.js frontend
+│   ├── components/           # Reusable components
+│   ├── pages/               # Next.js pages
+│   ├── styles/              # TailwindCSS and custom styles
+│   ├── utils/               # Helper functions
+│   └── public/              # Static assets
+├── backend/                 # Express.js backend
+│   ├── models/              # MongoDB models
+│   ├── routes/              # API routes
+│   ├── middleware/          # Custom middleware
+│   └── config/              # Configuration files
+└── README.md               # Deployment instructions

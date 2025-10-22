@@ -1,0 +1,322 @@
+// controllers/userController.js
+const User = require('../models/User');
+const Order = require('../models/Order');
+const Notification = require('../models/Notification');
+const { uploadAvatar, deleteFromCloudinary } = require('../middleware/upload');
+const asyncHandler = require('../utils/asyncHandler');
+const ErrorResponse = require('../utils/ErrorResponse');
+
+// @desc    Get current user profile
+// @route   GET /api/users/me
+// @access  Private
+exports.getMe = asyncHandler(async (req, res, next) => {
+    const user = await User.findById(req.user.id)
+        .populate('wishlist')
+        .populate('cart.product')
+        .populate('enrolledCourses.course')
+        .populate({
+            path: 'enrolledCourses.course',
+            populate: {
+                path: 'instructor',
+                select: 'firstName lastName avatar'
+            }
+        });
+
+    res.status(200).json({
+        success: true,
+        data: user
+    });
+});
+
+// @desc    Update user profile
+// @route   PUT /api/users/profile
+// @access  Private
+exports.updateProfile = asyncHandler(async (req, res, next) => {
+    const allowedFields = ['firstName', 'lastName', 'phone', 'bio', 'address'];
+    const updateData = {};
+
+    allowedFields.forEach(field => {
+        if (req.body[field] !== undefined) {
+            updateData[field] = req.body[field];
+        }
+    });
+
+    const user = await User.findByIdAndUpdate(req.user.id, updateData, {
+        new: true,
+        runValidators: true
+    });
+
+    res.status(200).json({
+        success: true,
+        data: user
+    });
+});
+
+// @desc    Upload user avatar
+// @route   POST /api/users/avatar
+// @access  Private
+exports.uploadAvatar = asyncHandler(async (req, res, next) => {
+    if (!req.file) {
+        return next(new ErrorResponse('Please upload an image file', 400));
+    }
+
+    const user = await User.findById(req.user.id);
+
+    // Delete old avatar from Cloudinary if exists
+    if (user.avatar && user.avatar.public_id) {
+        await deleteFromCloudinary(user.avatar.public_id);
+    }
+
+    user.avatar = {
+        url: req.file.path,
+        public_id: req.file.filename
+    };
+
+    await user.save();
+
+    res.status(200).json({
+        success: true,
+        data: user.avatar
+    });
+});
+
+// @desc    Update user password
+// @route   PUT /api/users/password
+// @access  Private
+exports.updatePassword = asyncHandler(async (req, res, next) => {
+    const user = await User.findById(req.user.id).select('+password');
+
+    // Check current password
+    const isMatch = await user.comparePassword(req.body.currentPassword);
+    if (!isMatch) {
+        return next(new ErrorResponse('Current password is incorrect', 401));
+    }
+
+    user.password = req.body.newPassword;
+    await user.save();
+
+    // Send notification
+    await Notification.create({
+        user: user._id,
+        type: 'system',
+        title: 'Password Updated',
+        message: 'Your password has been updated successfully.',
+        priority: 'medium'
+    });
+
+    res.status(200).json({
+        success: true,
+        message: 'Password updated successfully'
+    });
+});
+
+// @desc    Update notification preferences
+// @route   PUT /api/users/notifications
+// @access  Private
+exports.updateNotificationPreferences = asyncHandler(async (req, res, next) => {
+    const user = await User.findById(req.user.id);
+
+    if (req.body.notifications) {
+        user.notifications = { ...user.notifications, ...req.body.notifications };
+    }
+
+    await user.save();
+
+    res.status(200).json({
+        success: true,
+        data: user.notifications
+    });
+});
+
+// @desc    Update privacy settings
+// @route   PUT /api/users/privacy
+// @access  Private
+exports.updatePrivacySettings = asyncHandler(async (req, res, next) => {
+    const user = await User.findById(req.user.id);
+
+    if (req.body.privacy) {
+        user.privacy = { ...user.privacy, ...req.body.privacy };
+    }
+
+    await user.save();
+
+    res.status(200).json({
+        success: true,
+        data: user.privacy
+    });
+});
+
+// @desc    Get user orders
+// @route   GET /api/users/orders
+// @access  Private
+exports.getUserOrders = asyncHandler(async (req, res, next) => {
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 10;
+    const skip = (page - 1) * limit;
+
+    const orders = await Order.find({ customer: req.user.id })
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limit)
+        .populate('items.product')
+        .populate('items.course');
+
+    const total = await Order.countDocuments({ customer: req.user.id });
+
+    res.status(200).json({
+        success: true,
+        count: orders.length,
+        total,
+        pagination: {
+            page,
+            pages: Math.ceil(total / limit)
+        },
+        data: orders
+    });
+});
+
+// @desc    Get user notifications
+// @route   GET /api/users/notifications
+// @access  Private
+exports.getUserNotifications = asyncHandler(async (req, res, next) => {
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 20;
+    const skip = (page - 1) * limit;
+
+    const notifications = await Notification.find({ user: req.user.id })
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limit);
+
+    const total = await Notification.countDocuments({ user: req.user.id });
+    const unreadCount = await Notification.countDocuments({ 
+        user: req.user.id, 
+        isRead: false 
+    });
+
+    res.status(200).json({
+        success: true,
+        count: notifications.length,
+        total,
+        unreadCount,
+        pagination: {
+            page,
+            pages: Math.ceil(total / limit)
+        },
+        data: notifications
+    });
+});
+
+// @desc    Mark notification as read
+// @route   PUT /api/users/notifications/:id/read
+// @access  Private
+exports.markNotificationAsRead = asyncHandler(async (req, res, next) => {
+    const notification = await Notification.findOne({
+        _id: req.params.id,
+        user: req.user.id
+    });
+
+    if (!notification) {
+        return next(new ErrorResponse('Notification not found', 404));
+    }
+
+    notification.isRead = true;
+    await notification.save();
+
+    res.status(200).json({
+        success: true,
+        data: notification
+    });
+});
+
+// @desc    Mark all notifications as read
+// @route   PUT /api/users/notifications/read-all
+// @access  Private
+exports.markAllNotificationsAsRead = asyncHandler(async (req, res, next) => {
+    await Notification.updateMany(
+        { user: req.user.id, isRead: false },
+        { isRead: true }
+    );
+
+    res.status(200).json({
+        success: true,
+        message: 'All notifications marked as read'
+    });
+});
+
+// @desc    Upgrade to seller account
+// @route   POST /api/users/upgrade-seller
+// @access  Private
+exports.upgradeToSeller = asyncHandler(async (req, res, next) => {
+    const user = await User.findById(req.user.id);
+
+    if (user.role === 'seller') {
+        return next(new ErrorResponse('User is already a seller', 400));
+    }
+
+    // Additional validation for seller requirements can be added here
+    user.role = 'seller';
+    await user.save();
+
+    // Send notification
+    await Notification.create({
+        user: user._id,
+        type: 'system',
+        title: 'Account Upgraded',
+        message: 'Your account has been upgraded to seller status.',
+        priority: 'high'
+    });
+
+    res.status(200).json({
+        success: true,
+        message: 'Account upgraded to seller successfully',
+        data: { role: user.role }
+    });
+});
+
+// @desc    Delete user account
+// @route   DELETE /api/users/account
+// @access  Private
+exports.deleteAccount = asyncHandler(async (req, res, next) => {
+    const user = await User.findById(req.user.id);
+
+    // Additional validation (password confirmation, etc.) can be added
+    if (req.body.confirm !== 'DELETE MY ACCOUNT') {
+        return next(new ErrorResponse('Confirmation text is required to delete account', 400));
+    }
+
+    // Delete avatar from Cloudinary if exists
+    if (user.avatar && user.avatar.public_id) {
+        await deleteFromCloudinary(user.avatar.public_id);
+    }
+
+    // Soft delete by marking as deleted
+    user.deletedAt = new Date();
+    user.email = `deleted_${user._id}_${user.email}`;
+    user.isActive = false;
+    await user.save();
+
+    res.status(200).json({
+        success: true,
+        message: 'Account deleted successfully'
+    });
+});
+
+// @desc    Export user data
+// @route   GET /api/users/export-data
+// @access  Private
+exports.exportUserData = asyncHandler(async (req, res, next) => {
+    const user = await User.findById(req.user.id)
+        .select('-password')
+        .populate('orders')
+        .populate('enrolledCourses.course')
+        .populate('wishlist');
+
+    // This would typically be processed and sent via email
+    // For now, we'll return the data directly
+
+    res.status(200).json({
+        success: true,
+        data: user
+    });
+});
